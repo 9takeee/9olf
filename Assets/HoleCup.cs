@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -20,7 +20,7 @@ public class HoleCup : MonoBehaviour
         {
             BallTest ball = other.GetComponent<BallTest>();
             ball.HoleIn();
-            Debug.Log(name + " °¨Áö! µé¾î¿Â ³ğ: " + ball);
+            Debug.Log(name + " ê°ì§€! ë“¤ì–´ì˜¨ ë†ˆ: " + ball);
         }
     }
 }
