@@ -60,7 +60,7 @@ public class BallTest : MonoBehaviour
             }
             else
             {
-                Shoot(Vector3.forward, power);
+                Shoot(Vector3.forward, power);       // 테스트용: 월드 +Z 고정 (카메라 기준 아님, 일부러)
             }
         }
 
