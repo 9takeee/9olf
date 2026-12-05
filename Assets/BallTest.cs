@@ -75,6 +75,11 @@ public class BallTest : MonoBehaviour
             Vector3 shot = -drag;
             Vector3 camForward = Camera.main.transform.forward;
             camForward.y = 0f;
+            if (camForward.magnitude < 0.01f)
+            {
+                camForward = Camera.main.transform.up;
+                camForward.y = 0f;
+            }
             camForward = camForward.normalized;
             Vector3 worldShot = Camera.main.transform.right * shot.x + camForward * shot.y;
 
