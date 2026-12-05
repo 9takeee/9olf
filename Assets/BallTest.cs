@@ -73,7 +73,10 @@ public class BallTest : MonoBehaviour
         {
             Vector3 drag = Input.mousePosition - dragStart;
             Vector3 shot = -drag;
-            Vector3 worldShot = new Vector3(shot.x, 0f, shot.y);
+            Vector3 camForward = Camera.main.transform.forward;
+            camForward.y = 0f;
+            camForward = camForward.normalized;
+            Vector3 worldShot = Camera.main.transform.right * shot.x + camForward * shot.y;
 
             if (isHoledIn == true)
             {
