@@ -20,7 +20,7 @@ public class HoleCup : MonoBehaviour
         {
             BallTest ball = other.GetComponent<BallTest>();
             ball.HoleIn();
-            Debug.Log(name + "감지! 들어온 놈: " + ball);
+            Debug.Log(name + " 감지! 들어온 놈: " + ball);
         }
     }
 }
