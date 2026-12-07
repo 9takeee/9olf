@@ -8,10 +8,11 @@ using Cinemachine;
 public class CameraOrbit : MonoBehaviour
 {
     CinemachineVirtualCamera vcam;
+    CinemachineOrbitalTransposer orbital;
     void Start()
     {
         vcam = GetComponent<CinemachineVirtualCamera>();
-        vcam.GetCinemachineComponent<CinemachineOrbitalTransposer>();
+        orbital = vcam.GetCinemachineComponent<CinemachineOrbitalTransposer>();
     }
 
 
