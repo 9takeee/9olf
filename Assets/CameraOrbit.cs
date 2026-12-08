@@ -21,7 +21,12 @@ public class CameraOrbit : MonoBehaviour
 
         if (Input.GetMouseButton(1) == true)
         {
-            Debug.Log(Input.GetAxis("Mouse X"));
+            orbital.m_XAxis.m_InputAxisValue = Input.GetAxis("Mouse X");
         }
+        else
+        {
+            orbital.m_XAxis.m_InputAxisValue = 0f;
+        }
+
     }
 }
