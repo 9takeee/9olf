@@ -7,7 +7,7 @@ public class BallTest : MonoBehaviour
     [SerializeField, Range(1, 30)]int par = 5;
     int strokes = 0;
     [SerializeField, Range(-30f, 10f)]float obHeight = -5f;
-    [SerializeField, Range(1f, 60f)] float power = 33f;
+    [SerializeField, Range(1f, 60f)] float power = 50f;
     [SerializeField, Range(4f, 20f)] float minDragDist = 5f;
     [SerializeField, Range(0.1f, 0.8f)] float maxScreenDragRatio = 0.6f;
     [SerializeField, Range(0.01f, 0.1f)] float stopSpeedThreshold = 0.07f;
