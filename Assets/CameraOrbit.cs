@@ -1,4 +1,4 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -24,7 +24,7 @@ public class CameraOrbit : MonoBehaviour
         if (Input.GetMouseButton(1) == true)
         {
             orbital.m_XAxis.m_InputAxisValue = Input.GetAxis("Mouse X");
-            orbital.m_FollowOffset.y = orbital.m_FollowOffset.y - Input.GetAxis("Mouse Y"); // ¿œ∫Œ∑Ø -∑Œ π›¥Î
+            orbital.m_FollowOffset.y = orbital.m_FollowOffset.y - Input.GetAxis("Mouse Y"); // ÏùºÎ∂ÄÎü¨ -Î°ú Î∞òÎåÄ
             orbital.m_FollowOffset.y = Mathf.Clamp(orbital.m_FollowOffset.y, minHeight, maxHeight);
         }
         else
