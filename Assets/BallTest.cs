@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class BallTest : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class BallTest : MonoBehaviour
     [SerializeField, Range(4f, 20f)] float minDragDist = 5f;
     [SerializeField, Range(0.1f, 0.8f)] float maxScreenDragRatio = 0.6f;
     [SerializeField, Range(0.01f, 0.1f)] float stopSpeedThreshold = 0.07f;
+    [SerializeField] TMP_Text strokeText;
     bool isOB = false;
     bool isHoledIn = false;
     Vector3 lastPosition;
@@ -22,7 +24,8 @@ public class BallTest : MonoBehaviour
         Debug.Log("9olf start!");
         lastPosition = transform.position;
         rb = GetComponent<Rigidbody>();
-        
+        strokeText.text = strokes.ToString();
+
         if (transform.position.y < obHeight)
         {
             Debug.LogError("Ob Height 가 Ball 보다 높음");
@@ -40,6 +43,7 @@ public class BallTest : MonoBehaviour
             if (isOB == false)
             {
                 strokes = strokes + 1;
+                strokeText.text = strokes.ToString();
                 Debug.Log("OB! 현재 타수: " + strokes);
                 transform.position = lastPosition;
                 rb.velocity = Vector3.zero;
@@ -110,6 +114,7 @@ public class BallTest : MonoBehaviour
     {
         lastPosition = transform.position;
         strokes = strokes + 1;
+        strokeText.text = strokes.ToString();
         Debug.Log("팡! ⛳ 현재 타수: " + strokes);
         rb.AddForce(direction * shotPower, ForceMode.Impulse);
     }
