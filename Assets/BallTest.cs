@@ -83,18 +83,8 @@ public class BallTest : MonoBehaviour
 
         if (Input.GetMouseButtonUp(0))
         {
+            CalculateAim();
             Vector3 drag = Input.mousePosition - dragStart;
-            Vector3 shot = -drag;
-            Vector3 camForward = Camera.main.transform.forward;
-            camForward.y = 0f;
-            if (camForward.magnitude < 0.01f)
-            {
-                camForward = Camera.main.transform.up;
-                camForward.y = 0f;
-            }
-            camForward = camForward.normalized;
-            Vector3 worldShot = Camera.main.transform.right * shot.x + camForward * shot.y;
-
             if (isHoledIn == true)
             {
                 Debug.Log("이미 홀인함 (못 침)");
@@ -109,11 +99,9 @@ public class BallTest : MonoBehaviour
             }
             else
             {
-                float maxDragPixels = Screen.height * maxScreenDragRatio;
-                float dragRatio = Mathf.Clamp01(drag.magnitude / maxDragPixels);
-                float dragPower = dragRatio * power;
-                Shoot(worldShot.normalized, dragPower);
-                Debug.Log("드래그: " + drag + " / 드래그 비율: " + dragRatio + " / 드래그 파워: " + dragPower + " / 샷: " + shot + " / 월드 샷: " + worldShot + " / 길이: " + drag.magnitude + " / 화면 높이: " + Screen.height + " / 이번 최대 거리: " + maxDragPixels);
+                float dragPower = aimRatio * power;
+                Shoot(aimDir, dragPower);                     
+                Debug.Log("조준 비율: " + aimRatio + " / 드래그 파워: " + dragPower);
             }
         }    
     }
