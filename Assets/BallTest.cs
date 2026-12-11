@@ -5,19 +5,21 @@ using TMPro;
 
 public class BallTest : MonoBehaviour
 {
-    [SerializeField, Range(1, 30)]int par = 5;
     int strokes = 0;
+    [SerializeField, Range(1, 30)]int par = 5;
     [SerializeField, Range(-30f, 10f)]float obHeight = -5f;
     [SerializeField, Range(1f, 60f)] float power = 50f;
     [SerializeField, Range(4f, 20f)] float minDragDist = 5f;
     [SerializeField, Range(0.1f, 0.8f)] float maxScreenDragRatio = 0.6f;
     [SerializeField, Range(0.01f, 0.1f)] float stopSpeedThreshold = 0.07f;
-    [SerializeField] TMP_Text strokeText;
+    float aimRatio;
     bool isOB = false;
     bool isHoledIn = false;
     Vector3 lastPosition;
     Vector3 dragStart;
+    Vector3 aimDir;
     Rigidbody rb;
+    [SerializeField] TMP_Text strokeText;
 
     void Start()
     {
@@ -73,6 +75,12 @@ public class BallTest : MonoBehaviour
             dragStart = Input.mousePosition;
         }
 
+        if (Input.GetMouseButton(0))
+        {
+            CalculateAim();
+            Debug.Log(aimRatio);
+        }
+
         if (Input.GetMouseButtonUp(0))
         {
             Vector3 drag = Input.mousePosition - dragStart;
@@ -117,6 +125,24 @@ public class BallTest : MonoBehaviour
         strokeText.text = strokes.ToString();
         Debug.Log("팡! ⛳ 현재 타수: " + strokes);
         rb.AddForce(direction * shotPower, ForceMode.Impulse);
+    }
+
+    void CalculateAim()
+    {
+        Vector3 drag = Input.mousePosition - dragStart;
+        Vector3 shot = -drag;
+        Vector3 camForward = Camera.main.transform.forward;
+        camForward.y = 0f;
+        if (camForward.magnitude < 0.01f)
+        {
+            camForward = Camera.main.transform.up;
+            camForward.y = 0f;
+        }
+        camForward = camForward.normalized;
+        Vector3 worldShot = Camera.main.transform.right * shot.x + camForward * shot.y;
+        float maxDragPixels = Screen.height * maxScreenDragRatio;
+        aimDir = worldShot.normalized;
+        aimRatio = Mathf.Clamp01(drag.magnitude / maxDragPixels);
     }
     public void HoleIn()
     {
