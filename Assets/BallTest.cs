@@ -79,7 +79,8 @@ public class BallTest : MonoBehaviour
         if (Input.GetMouseButton(0))
         {
             CalculateAim();
-            Debug.Log(aimRatio);
+            aimArrow.SetPosition(0, transform.position);
+            aimArrow.SetPosition(1, transform.position + aimDir * aimRatio * 3f);
         }
 
         if (Input.GetMouseButtonUp(0))
