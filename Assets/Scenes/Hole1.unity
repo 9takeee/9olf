@@ -1622,6 +1622,7 @@ MonoBehaviour:
   maxScreenDragRatio: 0.6
   stopSpeedThreshold: 0.07
   strokeText: {fileID: 1604958902}
+  aimArrow: {fileID: 226299272}
 --- !u!1 &1880661251
 GameObject:
   m_ObjectHideFlags: 0
