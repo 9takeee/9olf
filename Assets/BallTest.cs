@@ -20,6 +20,7 @@ public class BallTest : MonoBehaviour
     Vector3 aimDir;
     Rigidbody rb;
     [SerializeField] TMP_Text strokeText;
+    [SerializeField] LineRenderer aimArrow;
 
     void Start()
     {
